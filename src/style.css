@@ -44,6 +44,7 @@ body {
 }
 
 main {
+  container: page / inline-size;
   position: relative;
   z-index: 1;
   width: min(1100px, 100% - 2rem);
@@ -90,9 +91,34 @@ main {
   list-style: none;
   margin: 0;
   padding: 0;
+  /* An open door swings out ~39% of a card's width past its left edge; keep that much space beside every card. */
+  --cols: 1;
+  --door-swing: 0.42;
+  --gap: calc(100cqi * var(--door-swing) / (var(--cols) + (var(--cols) + 1) * var(--door-swing)));
+
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(150px, 42vw), 1fr));
-  gap: clamp(0.75rem, 2vw, 1.25rem);
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: calc(var(--gap) * 0.6);
+  padding-inline: var(--gap);
+}
+
+@container page (min-width: 490px) {
+  .calendar {
+    --cols: 2;
+  }
+}
+
+@container page (min-width: 700px) {
+  .calendar {
+    --cols: 3;
+  }
+}
+
+@container page (min-width: 915px) {
+  .calendar {
+    --cols: 4;
+  }
 }
 
 .day {
@@ -103,7 +129,6 @@ main {
 
   container-type: inline-size;
   aspect-ratio: 3 / 4;
-  perspective: 1200px;
   animation: pop-in 500ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
   animation-delay: var(--delay, 0ms);
 }
@@ -132,6 +157,7 @@ main {
   color: inherit;
   font: inherit;
   cursor: pointer;
+  perspective: 650cqi;
   transform-style: preserve-3d;
 }
 
