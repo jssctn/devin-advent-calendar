@@ -1,0 +1,379 @@
+@import url("https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap");
+
+:root {
+  --red: #e0262f;
+  --red-dark: #a8141c;
+  --green: #1fa055;
+  --green-dark: #127a3c;
+  --white: #ffffff;
+  --snow: #f7fbf8;
+  --ink: #1d2b22;
+  --muted: #4e6157;
+  --paper: #ffffff;
+  --paper-ink: #24332a;
+  --radius: 14px;
+  --font-display: "Mountains of Christmas", "Georgia", cursive;
+  --font-body: "Lora", "Georgia", serif;
+
+  color-scheme: light;
+  font-family: var(--font-body);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--snow);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(224, 38, 47, 0.14), transparent 40%),
+    radial-gradient(circle at 90% 5%, rgba(31, 160, 85, 0.16), transparent 42%),
+    radial-gradient(circle at 50% 100%, rgba(31, 160, 85, 0.1), transparent 50%),
+    var(--snow);
+  overflow-x: hidden;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  width: min(1100px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+/* ---------- Header ---------- */
+
+.hero {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: clamp(2.5rem, 7vw, 5rem) 1rem clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.hero__eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 7vw, 4.5rem);
+  line-height: 1.05;
+  color: var(--red);
+  text-shadow: 0 3px 0 rgba(168, 20, 28, 0.15);
+}
+
+.hero__subtitle {
+  margin: 1rem auto 0;
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+}
+
+/* ---------- Calendar grid ---------- */
+
+.calendar {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 42vw), 1fr));
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.day {
+  --door: var(--red);
+  --door-dark: var(--red-dark);
+  --trim: var(--white);
+  --number: var(--white);
+
+  container-type: inline-size;
+  aspect-ratio: 3 / 4;
+  perspective: 1200px;
+  animation: pop-in 500ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.day--green {
+  --door: var(--green);
+  --door-dark: var(--green-dark);
+}
+
+.day--white {
+  --door: var(--white);
+  --door-dark: #dfe7e2;
+  --trim: var(--red);
+  --number: var(--red);
+}
+
+.day__button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+
+.day__button:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 4px;
+}
+
+/* Quote revealed behind the door */
+.day__inside {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 10cqi 9cqi;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(31, 160, 85, 0.12), transparent 60%),
+    var(--paper);
+  color: var(--paper-ink);
+  text-align: center;
+  box-shadow:
+    inset 0 0 0 2px rgba(31, 160, 85, 0.25),
+    inset 0 4px 14px rgba(36, 51, 42, 0.12);
+  opacity: 0;
+  transition: opacity 300ms ease 150ms;
+}
+
+.day__label {
+  font-size: max(0.6rem, 7cqi);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.day__quote {
+  font-style: italic;
+  font-size: max(0.72rem, 9cqi);
+  line-height: 1.35;
+}
+
+.day__author {
+  font-size: max(0.62rem, 7.5cqi);
+  font-weight: 600;
+  color: var(--green-dark);
+}
+
+/* The door itself, hinged on the left edge */
+.door {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 700ms cubic-bezier(0.6, 0, 0.25, 1);
+}
+
+.door__front,
+.door__back {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  backface-visibility: hidden;
+}
+
+.door__front {
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.25), transparent 45%),
+    repeating-linear-gradient(45deg, transparent 0 10px, rgba(255, 255, 255, 0.08) 10px 20px),
+    var(--door);
+  border: 2px solid color-mix(in srgb, var(--trim) 70%, transparent);
+  box-shadow:
+    inset 0 0 0 6px var(--door),
+    inset 0 0 0 7px color-mix(in srgb, var(--trim) 50%, transparent),
+    0 8px 20px rgba(36, 51, 42, 0.18);
+  transition: box-shadow 200ms ease, filter 200ms ease;
+}
+
+.door__back {
+  background: linear-gradient(90deg, var(--door-dark), var(--door));
+  transform: rotateY(180deg);
+}
+
+.day--white .door__back {
+  background: repeating-linear-gradient(-45deg, var(--red) 0 10px, var(--white) 10px 20px);
+}
+
+.door__number {
+  font-family: var(--font-display);
+  font-size: 34cqi;
+  line-height: 1;
+  color: var(--number);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
+}
+
+.door__badge {
+  position: absolute;
+  top: 7cqi;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.15em 0.7em;
+  border-radius: 999px;
+  background: var(--trim);
+  color: var(--door);
+  font-size: max(0.6rem, 7cqi);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.door__knob {
+  position: absolute;
+  right: 9cqi;
+  top: 50%;
+  width: 7cqi;
+  height: 7cqi;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, var(--trim) 55%, var(--door-dark));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.day__button:hover .door__front {
+  filter: brightness(1.08);
+}
+
+.day:not(.is-open) .day__button:hover .door {
+  transform: rotateY(-12deg);
+}
+
+.day.is-today .door__front {
+  box-shadow:
+    inset 0 0 0 6px var(--door),
+    inset 0 0 0 7px color-mix(in srgb, var(--trim) 50%, transparent),
+    0 0 0 4px var(--green),
+    0 0 26px rgba(31, 160, 85, 0.55);
+}
+
+/* Open state */
+.day.is-open .door {
+  transform: rotateY(-105deg);
+  pointer-events: none;
+}
+
+.day.is-open .day__inside {
+  opacity: 1;
+}
+
+/* ---------- Controls & footer ---------- */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2.5rem 0 1rem;
+  color: var(--muted);
+}
+
+.reset {
+  padding: 0.55rem 1.2rem;
+  border: 2px solid var(--red);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--red);
+  font-weight: 600;
+  font: inherit;
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease;
+}
+
+.reset:hover,
+.reset:focus-visible {
+  background: var(--red);
+  color: var(--white);
+  outline: none;
+}
+
+.reset[hidden] {
+  display: none;
+}
+
+.footer {
+  position: relative;
+  z-index: 1;
+  padding: 1rem 1rem 2.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+/* ---------- Snow ---------- */
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.snow__flake {
+  position: absolute;
+  top: -10px;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--flake);
+  opacity: var(--opacity);
+  filter: blur(0.5px);
+  animation: fall var(--duration) linear infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes fall {
+  to {
+    transform: translate(var(--drift), 105vh);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
