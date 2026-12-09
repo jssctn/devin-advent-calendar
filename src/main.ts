@@ -2,7 +2,8 @@ import "./style.css";
 import { quotes } from "./quotes";
 
 const STORAGE_KEY = "advent-calendar:opened";
-const THEMES = ["red", "green", "gold", "navy"] as const;
+const THEMES = ["red", "white", "green"] as const;
+const FLAKE_COLORS = ["#e0262f", "#1fa055", "#b9d3c3"];
 
 const calendar = document.querySelector<HTMLOListElement>("#calendar")!;
 const progress = document.querySelector<HTMLSpanElement>("#progress")!;
@@ -55,7 +56,7 @@ function renderDay(day: number, today: number | null): HTMLLIElement {
   const quote = quotes[day - 1];
   const isOpen = opened.has(day);
 
-  const item = el("li", `day day--${THEMES[(day * 7) % THEMES.length]}`);
+  const item = el("li", `day day--${THEMES[(day - 1 + Math.floor((day - 1) / 6)) % THEMES.length]}`);
   item.style.setProperty("--delay", `${(day - 1) * 30}ms`);
   if (day === today) item.classList.add("is-today");
 
@@ -114,7 +115,8 @@ function makeSnow(count: number): void {
     flake.style.setProperty("--size", `${2 + Math.random() * 5}px`);
     flake.style.setProperty("--duration", `${8 + Math.random() * 12}s`);
     flake.style.setProperty("--delay", `${-Math.random() * 20}s`);
-    flake.style.setProperty("--opacity", `${0.4 + Math.random() * 0.6}`);
+    flake.style.setProperty("--opacity", `${0.25 + Math.random() * 0.45}`);
+    flake.style.setProperty("--flake", FLAKE_COLORS[i % FLAKE_COLORS.length]);
     snow.append(flake);
   }
 }
