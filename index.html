@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="An online advent calendar with an inspiring quote behind each December day." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Advent Calendar of Inspiration</title>
+  </head>
+  <body>
+    <div class="snow" aria-hidden="true"></div>
+    <header class="hero">
+      <p class="hero__eyebrow">December 1 – 24</p>
+      <h1 class="hero__title">Advent Calendar of Inspiration</h1>
+      <p class="hero__subtitle">Open a door each day to find a little light for the season.</p>
+    </header>
+    <main>
+      <ol class="calendar" id="calendar" aria-label="Advent calendar days"></ol>
+      <div class="controls">
+        <span class="progress" id="progress" aria-live="polite"></span>
+        <button type="button" class="reset" id="reset">Close all doors</button>
+      </div>
+    </main>
+    <footer class="footer">Made with warmth &amp; a dash of snow.</footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
